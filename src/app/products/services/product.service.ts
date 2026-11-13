@@ -11,6 +11,7 @@ export class ProductService {
   private http = inject(HttpClient);
 
   getProducts(setting: Settings) {
+    // limit/skip sont ceux de DummyJSON; le composant décide quand demander la page suivante.
     const { limit, skip } = setting;
     return this.http.get<ProductApiResponse>(
       `${API.products}?limit=${limit}&skip=${skip}`

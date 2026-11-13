@@ -1,17 +1,14 @@
-@if ((products$ | async); as productsList) {
-  <button class="btn btn-primary"> More Products</button>
-  <div class="alert alert-warning">
-    Product Number: {{productsList?.length}}
-  </div>
+@if (products$ | async; as state) {
+  <button class="btn btn-primary" (click)="more()" [disabled]="loading() || state.nextSkip >= state.total">More Products</button>
+  <div class="alert alert-warning">Product Number: {{ state.products.length }} / {{ state.total }}</div>
+  @if (error()) { <p role="alert">Chargement échoué. Cliquez sur More Products pour réessayer.</p> }
+  @if (loading()) { <p>Chargement...</p> }
   <div class="row">
-    @for (product of productsList; track product) {
-      <div class="col-4">
-        <img class="rounded-circle" src="{{product.thumbnail}}" width="150px" height="150px">
-        {{product.title}}
-      </div>
+    @for (product of state.products; track product.id) {
+      <div class="col-4"><img class="rounded-circle" [src]="product.thumbnail" width="150" height="150" [alt]="product.title"> {{ product.title }} — {{ product.price }} $</div>
     }
   </div>
 } @else {
-  Loading...
+  @if (error()) { <button class="btn btn-primary" (click)="more()">Réessayer</button> }
+  @else { <p>Chargement...</p> }
 }
-
