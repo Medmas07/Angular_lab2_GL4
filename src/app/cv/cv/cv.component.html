@@ -11,4 +11,14 @@
     <app-cv-card [cv]="selectedCv()"></app-cv-card>
   </div>
 </div>
-<app-embauche></app-embauche>
+<!-- viewport attend que la zone approche de l'écran; prefetch idle télécharge
+     le code pendant un temps libre pour réduire l'attente au défilement. -->
+@defer (on viewport; prefetch on idle) {
+  <app-embauche></app-embauche>
+} @placeholder {
+  <p>Les personnes préembauchées apparaîtront ici.</p>
+} @loading {
+  <p>Chargement des personnes préembauchées...</p>
+} @error {
+  <p>Impossible de charger cette section.</p>
+}
