@@ -35,6 +35,13 @@
               routerLinkActive="active text-primary"
               >Cv</a
               >
+              <!-- Accès direct aux six exercices TP2 et aux deux variantes d'autocomplete. -->
+              <a class="nav-link" routerLink="/products">Pagination</a>
+              <a class="nav-link" routerLink="/currency">Currency</a>
+              <a class="nav-link" routerLink="/products-filter">Filter</a>
+              <a class="nav-link" routerLink="/autocomplete-rxjs">Auto RxJS</a>
+              <a class="nav-link" routerLink="/autocomplete-signals">Auto Signals</a>
+              <a class="nav-link" routerLink="/master">Master</a>
               @if (authService.authenticated()) {
                 <a
                   class="nav-link"
