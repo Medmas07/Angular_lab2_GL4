@@ -1,0 +1,20 @@
+<div class="row">
+  <div class="col">
+    <h1>CV</h1>
+    @if (cvs.isLoading()) { <p>Chargement...</p> }
+    @if (cvs.error()) { <p role="alert">Serveur indisponible : données de démonstration.</p> }
+    <ul class="list-group">
+      @for (cv of cvs.error() ? fallback : cvs.value(); track cv.id) {
+        <li class="list-group-item" [routerLink]="['/master', cv.id]" style="cursor: pointer">
+          <app-item [cv]="cv"></app-item>
+        </li>
+      } @empty {
+        <li class="list-group-item">Aucun CV</li>
+      }
+    </ul>
+  </div>
+  <div class="col">
+    <!-- Le détail enfant change dans cette zone; la liste parent reste montée. -->
+    <router-outlet></router-outlet>
+  </div>
+</div>

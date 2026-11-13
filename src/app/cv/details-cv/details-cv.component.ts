@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Cv } from '../model/cv';
 import { CvService } from '../services/cv.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -6,6 +6,8 @@ import { ToastrService } from '@openng/ngx-toastr';
 import { APP_ROUTES } from '../../../config/routes.config';
 import { AuthService } from '../../auth/services/auth.service';
 import { DefaultImagePipe } from '../pipes/default-image.pipe';
+import { switchMap, catchError, EMPTY } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
     selector: 'app-details-cv',
@@ -14,7 +16,7 @@ import { DefaultImagePipe } from '../pipes/default-image.pipe';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [DefaultImagePipe]
 })
-export class DetailsCvComponent implements OnInit {
+export class DetailsCvComponent {
   private cvService = inject(CvService);
   private router = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
@@ -23,16 +25,18 @@ export class DetailsCvComponent implements OnInit {
 
   cv: Cv | null = null;
 
-  ngOnInit() {
-    const id = this.activatedRoute.snapshot.params['id'];
-    this.cvService.getCvById(+id).subscribe({
-        next: (cv) => {
-          this.cv = cv;
-        },
-        error: (e) => {
+  constructor() {
+    // Angular réutilise ce composant entre /master/1 et /master/2.
+    // paramMap observe l'URL; switchMap annule l'ancien détail si l'id change.
+    this.activatedRoute.paramMap.pipe(
+      switchMap((params) => this.cvService.getCvById(Number(params.get('id'))).pipe(
+        catchError(() => {
           this.router.navigate([APP_ROUTES.cv]);
-        },
-      });
+          return EMPTY;
+        }),
+      )),
+      takeUntilDestroyed(),
+    ).subscribe((cv) => this.cv = cv);
   }
   deleteCv(cv: Cv) {
     this.cvService.deleteCvById(cv.id).subscribe({
