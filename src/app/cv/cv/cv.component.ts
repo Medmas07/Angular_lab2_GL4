@@ -1,4 +1,7 @@
-import { Component, ChangeDetectionStrategy, inject } from "@angular/core";
+import { Component, ChangeDetectionStrategy, computed, inject } from "@angular/core";
+import { httpResource } from "@angular/common/http";
+import { API } from "../../../config/api.config";
+import { Cv } from "../model/cv";
 import { LoggerService } from "../../services/logger.service";
 import { ToastrService } from "@openng/ngx-toastr";
 import { CvService } from "../services/cv.service";
@@ -18,23 +21,16 @@ export class CvComponent {
   private toastr = inject(ToastrService);
   private cvService = inject(CvService);
 
-  readonly cvs = this.cvService.cvList;
+  // CvTech lit simplement une liste HTTP: httpResource fournit valeur/attente/erreur.
+  // Les opérations avec effets (embauche, ajout, suppression) gardent leurs services.
+  readonly cvResource = httpResource<Cv[]>(() => API.cv, { defaultValue: [] });
+  readonly cvs = computed(() => this.cvResource.error()
+    ? this.cvService.getFakeCvs() : this.cvResource.value());
   readonly selectedCv = this.cvService.selectedCv;
 
   date = new Date();
 
   constructor() {
-    this.cvService.getCvs().subscribe({
-      next: (cvs) => {
-        this.cvService.setCvList(cvs);
-      },
-      error: () => {
-        this.cvService.setCvList(this.cvService.getFakeCvs());
-        this.toastr.error(`
-          Attention!! Les données sont fictives, problème avec le serveur.
-          Veuillez contacter l'admin.`);
-      },
-    });
     this.logger.logger("je suis le cvComponent");
     this.toastr.info("Bienvenu dans notre CvTech");
   }

@@ -3,6 +3,8 @@
     <div class="alert alert-warning">
       {{ date | date : "full" | uppercase }}
     </div>
+    @if (cvResource.isLoading()) { <p>Chargement des CV...</p> }
+    @if (cvResource.error()) { <p role="alert">Serveur indisponible : données fictives.</p> }
     <app-list [cvs]="cvs()"></app-list>
   </div>
   <div class="col">
