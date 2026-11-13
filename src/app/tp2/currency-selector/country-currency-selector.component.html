@@ -1,0 +1,13 @@
+<h1>Currency Selector</h1>
+<label for="country">Pays</label>
+<select id="country" class="form-control" [value]="country().name" (change)="selectCountry($any($event.target).value)">
+  @for (item of countries; track item.name) {
+    <option [value]="item.name">{{ item.name }}</option>
+  }
+</select>
+<label for="currency">Monnaie</label>
+<select id="currency" class="form-control" [value]="currency()" (change)="currency.set($any($event.target).value)">
+  @for (item of currencies(); track item) {
+    <option [value]="item">{{ item }}</option>
+  }
+</select>
