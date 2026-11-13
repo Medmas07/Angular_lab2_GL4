@@ -13,8 +13,8 @@ const routes: Routes = [
   { path: 'master', loadChildren: () => import('./cv/master-details/master.routes').then((m) => m.MASTER_ROUTES) },
   { path: 'autocomplete-rxjs', loadComponent: () => import('./cv/autocomplete/autocomplete.component').then((m) => m.AutocompleteComponent) },
   { path: 'autocomplete-signals', loadComponent: () => import('./cv/autocomplete-signals/autocomplete-signals.component').then((m) => m.AutocompleteSignalsComponent) },
-  // Sur cette branche, /autocomplete met en avant la variante Signals.
-  { path: 'autocomplete', redirectTo: 'autocomplete-signals', pathMatch: 'full' },
+  // Sur cette branche, /autocomplete met en avant la variante RxJS.
+  { path: 'autocomplete', redirectTo: 'autocomplete-rxjs', pathMatch: 'full' },
   { path: 'products', loadComponent: () => import('./products/products.component').then((m) => m.ProductsComponent) },
   { path: 'currency', loadComponent: () => import('./tp2/currency-selector/country-currency-selector.component').then((m) => m.CountryCurrencySelectorComponent) },
   { path: 'products-filter', loadComponent: () => import('./tp2/products-filter/products-filter.component').then((m) => m.ProductsFilterComponent) },
