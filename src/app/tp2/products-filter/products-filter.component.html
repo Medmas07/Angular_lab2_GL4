@@ -1,0 +1,17 @@
+<h1>Product Filter</h1>
+<input class="form-control" type="text" placeholder="Search products" [value]="search()" (input)="search.set($any($event.target).value)">
+<select class="form-control" [value]="category()" (change)="category.set($any($event.target).value)">
+  <option value="">All</option>
+  @for (item of categories; track item) {
+    <option [value]="item">{{ item }}</option>
+  }
+</select>
+<button class="btn btn-danger" (click)="reset()">Reset</button>
+<p>{{ filteredProducts().length }} produit(s)</p>
+<ul class="list-group">
+  @for (product of filteredProducts(); track product.name) {
+    <li class="list-group-item">{{ product.name }} <small>({{ product.category }})</small></li>
+  } @empty {
+    <li class="list-group-item">Aucun produit</li>
+  }
+</ul>
