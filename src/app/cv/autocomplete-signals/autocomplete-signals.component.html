@@ -1,12 +1,18 @@
 <h1>Autocomplete CV — Signals</h1>
-<input type="search" class="form-control" [value]="search()" (input)="search.set($any($event.target).value)" placeholder="Nom du CV">
-@if (results.isLoading()) { <p>Recherche...</p> }
-@if (results.error()) { <p role="alert">Recherche indisponible.</p> }
-<ul class="list-group">
-  @for (cv of results.value(); track cv.id) {
-    <li class="list-group-item"><button class="btn btn-link" (click)="select(cv)">{{ cv.firstname }} {{ cv.name }}</button></li>
-  } @empty {
-    <li class="list-group-item">Aucun résultat</li>
-  }
-</ul>
+<input type="search" class="form-control" [value]="search()" (input)="search.set($any($event.target).value)" placeholder="Prénom ou nom du CV">
+@if (!search().trim()) {
+  <p>Saisissez un prénom ou un nom.</p>
+} @else if (results.isLoading()) {
+  <p>Recherche...</p>
+} @else if (results.error()) {
+  <p role="alert">Recherche indisponible : vérifiez la connexion au serveur.</p>
+} @else {
+  <ul class="list-group">
+    @for (cv of results.value(); track cv.id) {
+      <li class="list-group-item"><button class="btn btn-link" (click)="select(cv)">{{ cv.firstname }} {{ cv.name }}</button></li>
+    } @empty {
+      <li class="list-group-item">Aucun CV correspondant.</li>
+    }
+  </ul>
+}
 <app-cv-card [cv]="selected()"></app-cv-card>
