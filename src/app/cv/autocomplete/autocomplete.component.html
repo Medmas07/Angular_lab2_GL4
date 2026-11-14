@@ -1,13 +1,17 @@
 <h1>Autocomplete CV — RxJS</h1>
-<input type="search" class="form-control" [formControl]="search" placeholder="Nom du CV">
-@if (error()) { <p role="alert">Recherche indisponible.</p> }
+<input type="search" class="form-control" [formControl]="search" placeholder="Prénom ou nom du CV">
+@if (error()) { <p role="alert">Recherche indisponible : vérifiez la connexion au serveur.</p> }
 @if (results$ | async; as results) {
-  <ul class="list-group">
-    @for (cv of results; track cv.id) {
-      <li class="list-group-item"><button class="btn btn-link" (click)="select(cv)">{{ cv.firstname }} {{ cv.name }}</button></li>
-    } @empty {
-      <li class="list-group-item">Aucun résultat</li>
-    }
-  </ul>
+  @if (!search.value.trim()) {
+    <p>Saisissez un prénom ou un nom.</p>
+  } @else if (!error()) {
+    <ul class="list-group">
+      @for (cv of results; track cv.id) {
+        <li class="list-group-item"><button class="btn btn-link" (click)="select(cv)">{{ cv.firstname }} {{ cv.name }}</button></li>
+      } @empty {
+        <li class="list-group-item">Aucun CV correspondant.</li>
+      }
+    </ul>
+  }
 }
 <app-cv-card [cv]="selected()"></app-cv-card>
