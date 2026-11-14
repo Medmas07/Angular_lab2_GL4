@@ -3,6 +3,7 @@ import { Cv } from "../model/cv";
 import { Observable, tap } from "rxjs";
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { API } from "../../../config/api.config";
+import { cvNameFilter } from "./cv-name-filter";
 
 @Injectable({
   providedIn: "root",
@@ -124,9 +125,8 @@ export class CvService {
    * @returns cvs Cv[]
    */
   selectByName(name: string): Observable<Cv[]> {
-    // JSON.stringify produit le filtre LoopBack; HttpParams encode le paramètre URL.
-    const search = JSON.stringify({ where: { name: { like: `%${name}%` } } });
-    const params = new HttpParams().set("filter", search);
+    // Le filtre commun inclut firstname (affiché avant name); HttpParams encode le JSON.
+    const params = new HttpParams().set("filter", cvNameFilter(name));
     return this.http.get<Cv[]>(API.cv, { params });
   }
   /**

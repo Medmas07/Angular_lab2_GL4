@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { catchError, debounceTime, distinctUntilChanged, of, startWith, switchMap, tap } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, of, startWith, switchMap } from 'rxjs';
 import { CvService } from '../services/cv.service';
 import { Cv } from '../model/cv';
 import { CvCardComponent } from '../cv-card/cv-card.component';
@@ -26,8 +26,8 @@ export class AutocompleteComponent {
     distinctUntilChanged(),
     switchMap((value) => {
       const query = value.trim();
-      if (!query) return of([]);
       this.error.set(false);
+      if (!query) return of([]);
       return this.service.selectByName(query).pipe(
         catchError(() => { this.error.set(true); return of([] as Cv[]); }),
       );
