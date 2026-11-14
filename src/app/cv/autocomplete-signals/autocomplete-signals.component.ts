@@ -6,6 +6,7 @@ import { API } from '../../../config/api.config';
 import { Cv } from '../model/cv';
 import { CvCardComponent } from '../cv-card/cv-card.component';
 import { CvService } from '../services/cv.service';
+import { cvNameFilter } from '../services/cv-name-filter';
 
 @Component({
   selector: 'app-autocomplete-signals',
@@ -26,8 +27,7 @@ export class AutocompleteSignalsComponent {
   protected readonly results = httpResource<Cv[]>(() => {
     const name = this.query().trim();
     if (!name) return undefined;
-    const filter = JSON.stringify({ where: { name: { like: `%${name}%` } } });
-    return { url: API.cv, params: new HttpParams().set('filter', filter) };
+    return { url: API.cv, params: new HttpParams().set('filter', cvNameFilter(name)) };
   }, { defaultValue: [] });
 
   protected select(cv: Cv): void {
